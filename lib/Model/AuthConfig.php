@@ -1,6 +1,6 @@
 <?php
 /**
- * AuthVerify
+ * AuthConfig
  *
  * PHP version 8.1
  *
@@ -33,15 +33,16 @@ use \ArrayAccess;
 use \Kleister\ObjectSerializer;
 
 /**
- * AuthVerify Class Doc Comment
+ * AuthConfig Class Doc Comment
  *
  * @category Class
+ * @description The issuers a client can sign in at
  * @package  Kleister
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
+class AuthConfig implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +51,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'AuthVerify';
+    protected static $openAPIModelName = 'AuthConfig';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +59,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'username' => 'string',
-        'createdAt' => '\DateTime'
+        'issuers' => '\Kleister\Model\AuthIssuer[]'
     ];
 
     /**
@@ -70,8 +70,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'username' => null,
-        'createdAt' => 'date-time'
+        'issuers' => null
     ];
 
     /**
@@ -80,8 +79,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'username' => false,
-        'createdAt' => true
+        'issuers' => false
     ];
 
     /**
@@ -170,8 +168,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'username' => 'username',
-        'createdAt' => 'created_at'
+        'issuers' => 'issuers'
     ];
 
     /**
@@ -180,8 +177,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'username' => 'setUsername',
-        'createdAt' => 'setCreatedAt'
+        'issuers' => 'setIssuers'
     ];
 
     /**
@@ -190,8 +186,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'username' => 'getUsername',
-        'createdAt' => 'getCreatedAt'
+        'issuers' => 'getIssuers'
     ];
 
     /**
@@ -251,8 +246,7 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('username', $data ?? [], null);
-        $this->setIfExists('createdAt', $data ?? [], null);
+        $this->setIfExists('issuers', $data ?? [], null);
     }
 
     /**
@@ -282,8 +276,8 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['username'] === null) {
-            $invalidProperties[] = "'username' can't be null";
+        if ($this->container['issuers'] === null) {
+            $invalidProperties[] = "'issuers' can't be null";
         }
         return $invalidProperties;
     }
@@ -301,62 +295,28 @@ class AuthVerify implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets username
+     * Gets issuers
      *
-     * @return string
+     * @return \Kleister\Model\AuthIssuer[]
      */
-    public function getUsername()
+    public function getIssuers()
     {
-        return $this->container['username'];
+        return $this->container['issuers'];
     }
 
     /**
-     * Sets username
+     * Sets issuers
      *
-     * @param string $username username
+     * @param \Kleister\Model\AuthIssuer[] $issuers issuers
      *
      * @return self
      */
-    public function setUsername($username)
+    public function setIssuers($issuers)
     {
-        if (is_null($username)) {
-            throw new \InvalidArgumentException('non-nullable username cannot be null');
+        if (is_null($issuers)) {
+            throw new \InvalidArgumentException('non-nullable issuers cannot be null');
         }
-        $this->container['username'] = $username;
-
-        return $this;
-    }
-
-    /**
-     * Gets createdAt
-     *
-     * @return \DateTime|null
-     */
-    public function getCreatedAt()
-    {
-        return $this->container['createdAt'];
-    }
-
-    /**
-     * Sets createdAt
-     *
-     * @param \DateTime|null $createdAt createdAt
-     *
-     * @return self
-     */
-    public function setCreatedAt($createdAt)
-    {
-        if (is_null($createdAt)) {
-            array_push($this->openAPINullablesSetToNull, 'createdAt');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('createdAt', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['createdAt'] = $createdAt;
+        $this->container['issuers'] = $issuers;
 
         return $this;
     }

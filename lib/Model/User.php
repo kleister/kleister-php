@@ -67,6 +67,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         'profile' => 'string',
         'admin' => 'bool',
         'active' => 'bool',
+        'kind' => 'string',
         'createdAt' => '\DateTime',
         'updatedAt' => '\DateTime',
         'auths' => '\Kleister\Model\UserAuth[]'
@@ -88,6 +89,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         'profile' => null,
         'admin' => null,
         'active' => null,
+        'kind' => null,
         'createdAt' => 'date-time',
         'updatedAt' => 'date-time',
         'auths' => null
@@ -107,6 +109,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         'profile' => true,
         'admin' => true,
         'active' => true,
+        'kind' => false,
         'createdAt' => false,
         'updatedAt' => false,
         'auths' => true
@@ -206,6 +209,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         'profile' => 'profile',
         'admin' => 'admin',
         'active' => 'active',
+        'kind' => 'kind',
         'createdAt' => 'created_at',
         'updatedAt' => 'updated_at',
         'auths' => 'auths'
@@ -225,6 +229,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         'profile' => 'setProfile',
         'admin' => 'setAdmin',
         'active' => 'setActive',
+        'kind' => 'setKind',
         'createdAt' => 'setCreatedAt',
         'updatedAt' => 'setUpdatedAt',
         'auths' => 'setAuths'
@@ -244,6 +249,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         'profile' => 'getProfile',
         'admin' => 'getAdmin',
         'active' => 'getActive',
+        'kind' => 'getKind',
         'createdAt' => 'getCreatedAt',
         'updatedAt' => 'getUpdatedAt',
         'auths' => 'getAuths'
@@ -290,6 +296,21 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const KIND_HUMAN = 'human';
+    public const KIND_SERVICE = 'service';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_HUMAN,
+            self::KIND_SERVICE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -314,6 +335,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('profile', $data ?? [], null);
         $this->setIfExists('admin', $data ?? [], null);
         $this->setIfExists('active', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('createdAt', $data ?? [], null);
         $this->setIfExists('updatedAt', $data ?? [], null);
         $this->setIfExists('auths', $data ?? [], null);
@@ -346,6 +368,23 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if (!is_null($this->container['id']) && (mb_strlen($this->container['id']) > 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be smaller than or equal to 26.";
+        }
+
+        if (!is_null($this->container['id']) && (mb_strlen($this->container['id']) < 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be bigger than or equal to 26.";
+        }
+
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -374,7 +413,7 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets id
      *
-     * @param string|null $id id
+     * @param string|null $id A ULID
      *
      * @return self
      */
@@ -383,6 +422,13 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
         if (is_null($id)) {
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
+        if ((mb_strlen($id) > 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling User., must be smaller than or equal to 26.');
+        }
+        if ((mb_strlen($id) < 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling User., must be bigger than or equal to 26.');
+        }
+
         $this->container['id'] = $id;
 
         return $this;
@@ -622,6 +668,43 @@ class User implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['active'] = $active;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return string|null
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param string|null $kind kind
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        if (is_null($kind)) {
+            throw new \InvalidArgumentException('non-nullable kind cannot be null');
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
 
         return $this;
     }

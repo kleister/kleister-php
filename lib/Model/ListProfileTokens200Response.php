@@ -1,6 +1,6 @@
 <?php
 /**
- * Provider
+ * ListProfileTokens200Response
  *
  * PHP version 8.1
  *
@@ -33,16 +33,15 @@ use \ArrayAccess;
 use \Kleister\ObjectSerializer;
 
 /**
- * Provider Class Doc Comment
+ * ListProfileTokens200Response Class Doc Comment
  *
  * @category Class
- * @description Model to represent auth provider
  * @package  Kleister
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
+class ListProfileTokens200Response implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -51,7 +50,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'Provider';
+    protected static $openAPIModelName = 'ListProfileTokens_200_response';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -59,10 +58,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'name' => 'string',
-        'driver' => 'string',
-        'display' => 'string',
-        'icon' => 'string'
+        'tokens' => '\Kleister\Model\AccessToken[]'
     ];
 
     /**
@@ -73,10 +69,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'name' => null,
-        'driver' => null,
-        'display' => null,
-        'icon' => null
+        'tokens' => null
     ];
 
     /**
@@ -85,10 +78,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'name' => false,
-        'driver' => false,
-        'display' => false,
-        'icon' => false
+        'tokens' => false
     ];
 
     /**
@@ -177,10 +167,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'name' => 'name',
-        'driver' => 'driver',
-        'display' => 'display',
-        'icon' => 'icon'
+        'tokens' => 'tokens'
     ];
 
     /**
@@ -189,10 +176,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'name' => 'setName',
-        'driver' => 'setDriver',
-        'display' => 'setDisplay',
-        'icon' => 'setIcon'
+        'tokens' => 'setTokens'
     ];
 
     /**
@@ -201,10 +185,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'name' => 'getName',
-        'driver' => 'getDriver',
-        'display' => 'getDisplay',
-        'icon' => 'getIcon'
+        'tokens' => 'getTokens'
     ];
 
     /**
@@ -264,10 +245,7 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('driver', $data ?? [], null);
-        $this->setIfExists('display', $data ?? [], null);
-        $this->setIfExists('icon', $data ?? [], null);
+        $this->setIfExists('tokens', $data ?? [], null);
     }
 
     /**
@@ -297,6 +275,9 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
+        if ($this->container['tokens'] === null) {
+            $invalidProperties[] = "'tokens' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -313,109 +294,28 @@ class Provider implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets name
+     * Gets tokens
      *
-     * @return string|null
+     * @return \Kleister\Model\AccessToken[]
      */
-    public function getName()
+    public function getTokens()
     {
-        return $this->container['name'];
+        return $this->container['tokens'];
     }
 
     /**
-     * Sets name
+     * Sets tokens
      *
-     * @param string|null $name name
+     * @param \Kleister\Model\AccessToken[] $tokens tokens
      *
      * @return self
      */
-    public function setName($name)
+    public function setTokens($tokens)
     {
-        if (is_null($name)) {
-            throw new \InvalidArgumentException('non-nullable name cannot be null');
+        if (is_null($tokens)) {
+            throw new \InvalidArgumentException('non-nullable tokens cannot be null');
         }
-        $this->container['name'] = $name;
-
-        return $this;
-    }
-
-    /**
-     * Gets driver
-     *
-     * @return string|null
-     */
-    public function getDriver()
-    {
-        return $this->container['driver'];
-    }
-
-    /**
-     * Sets driver
-     *
-     * @param string|null $driver driver
-     *
-     * @return self
-     */
-    public function setDriver($driver)
-    {
-        if (is_null($driver)) {
-            throw new \InvalidArgumentException('non-nullable driver cannot be null');
-        }
-        $this->container['driver'] = $driver;
-
-        return $this;
-    }
-
-    /**
-     * Gets display
-     *
-     * @return string|null
-     */
-    public function getDisplay()
-    {
-        return $this->container['display'];
-    }
-
-    /**
-     * Sets display
-     *
-     * @param string|null $display display
-     *
-     * @return self
-     */
-    public function setDisplay($display)
-    {
-        if (is_null($display)) {
-            throw new \InvalidArgumentException('non-nullable display cannot be null');
-        }
-        $this->container['display'] = $display;
-
-        return $this;
-    }
-
-    /**
-     * Gets icon
-     *
-     * @return string|null
-     */
-    public function getIcon()
-    {
-        return $this->container['icon'];
-    }
-
-    /**
-     * Sets icon
-     *
-     * @param string|null $icon icon
-     *
-     * @return self
-     */
-    public function setIcon($icon)
-    {
-        if (is_null($icon)) {
-            throw new \InvalidArgumentException('non-nullable icon cannot be null');
-        }
-        $this->container['icon'] = $icon;
+        $this->container['tokens'] = $tokens;
 
         return $this;
     }

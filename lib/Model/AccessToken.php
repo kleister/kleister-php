@@ -1,6 +1,6 @@
 <?php
 /**
- * AuthToken
+ * AccessToken
  *
  * PHP version 8.1
  *
@@ -33,15 +33,16 @@ use \ArrayAccess;
 use \Kleister\ObjectSerializer;
 
 /**
- * AuthToken Class Doc Comment
+ * AccessToken Class Doc Comment
  *
  * @category Class
+ * @description An access token without its secret
  * @package  Kleister
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
+class AccessToken implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +51,7 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'AuthToken';
+    protected static $openAPIModelName = 'AccessToken';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +59,13 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'token' => 'string',
-        'expiresAt' => '\DateTime'
+        'id' => 'string',
+        'name' => 'string',
+        'prefix' => 'string',
+        'scope' => 'string',
+        'expiresAt' => '\DateTime',
+        'lastUsedAt' => '\DateTime',
+        'createdAt' => '\DateTime'
     ];
 
     /**
@@ -70,8 +76,13 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'token' => null,
-        'expiresAt' => 'date-time'
+        'id' => null,
+        'name' => null,
+        'prefix' => null,
+        'scope' => null,
+        'expiresAt' => 'date-time',
+        'lastUsedAt' => 'date-time',
+        'createdAt' => 'date-time'
     ];
 
     /**
@@ -80,8 +91,13 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'token' => false,
-        'expiresAt' => true
+        'id' => false,
+        'name' => false,
+        'prefix' => false,
+        'scope' => false,
+        'expiresAt' => false,
+        'lastUsedAt' => false,
+        'createdAt' => false
     ];
 
     /**
@@ -170,8 +186,13 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'token' => 'token',
-        'expiresAt' => 'expires_at'
+        'id' => 'id',
+        'name' => 'name',
+        'prefix' => 'prefix',
+        'scope' => 'scope',
+        'expiresAt' => 'expires_at',
+        'lastUsedAt' => 'last_used_at',
+        'createdAt' => 'created_at'
     ];
 
     /**
@@ -180,8 +201,13 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'token' => 'setToken',
-        'expiresAt' => 'setExpiresAt'
+        'id' => 'setId',
+        'name' => 'setName',
+        'prefix' => 'setPrefix',
+        'scope' => 'setScope',
+        'expiresAt' => 'setExpiresAt',
+        'lastUsedAt' => 'setLastUsedAt',
+        'createdAt' => 'setCreatedAt'
     ];
 
     /**
@@ -190,8 +216,13 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'token' => 'getToken',
-        'expiresAt' => 'getExpiresAt'
+        'id' => 'getId',
+        'name' => 'getName',
+        'prefix' => 'getPrefix',
+        'scope' => 'getScope',
+        'expiresAt' => 'getExpiresAt',
+        'lastUsedAt' => 'getLastUsedAt',
+        'createdAt' => 'getCreatedAt'
     ];
 
     /**
@@ -235,6 +266,21 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const SCOPE_READ = 'read';
+    public const SCOPE_WRITE = 'write';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getScopeAllowableValues()
+    {
+        return [
+            self::SCOPE_READ,
+            self::SCOPE_WRITE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -251,8 +297,13 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('token', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('prefix', $data ?? [], null);
+        $this->setIfExists('scope', $data ?? [], null);
         $this->setIfExists('expiresAt', $data ?? [], null);
+        $this->setIfExists('lastUsedAt', $data ?? [], null);
+        $this->setIfExists('createdAt', $data ?? [], null);
     }
 
     /**
@@ -282,8 +333,37 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['token'] === null) {
-            $invalidProperties[] = "'token' can't be null";
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
+        if ((mb_strlen($this->container['id']) > 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be smaller than or equal to 26.";
+        }
+
+        if ((mb_strlen($this->container['id']) < 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be bigger than or equal to 26.";
+        }
+
+        if ($this->container['name'] === null) {
+            $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['prefix'] === null) {
+            $invalidProperties[] = "'prefix' can't be null";
+        }
+        if ($this->container['scope'] === null) {
+            $invalidProperties[] = "'scope' can't be null";
+        }
+        $allowedValues = $this->getScopeAllowableValues();
+        if (!is_null($this->container['scope']) && !in_array($this->container['scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'scope', must be one of '%s'",
+                $this->container['scope'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        if ($this->container['createdAt'] === null) {
+            $invalidProperties[] = "'createdAt' can't be null";
         }
         return $invalidProperties;
     }
@@ -301,28 +381,126 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets token
+     * Gets id
      *
      * @return string
      */
-    public function getToken()
+    public function getId()
     {
-        return $this->container['token'];
+        return $this->container['id'];
     }
 
     /**
-     * Sets token
+     * Sets id
      *
-     * @param string $token token
+     * @param string $id A ULID
      *
      * @return self
      */
-    public function setToken($token)
+    public function setId($id)
     {
-        if (is_null($token)) {
-            throw new \InvalidArgumentException('non-nullable token cannot be null');
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['token'] = $token;
+        if ((mb_strlen($id) > 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling AccessToken., must be smaller than or equal to 26.');
+        }
+        if ((mb_strlen($id) < 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling AccessToken., must be bigger than or equal to 26.');
+        }
+
+        $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets name
+     *
+     * @return string
+     */
+    public function getName()
+    {
+        return $this->container['name'];
+    }
+
+    /**
+     * Sets name
+     *
+     * @param string $name name
+     *
+     * @return self
+     */
+    public function setName($name)
+    {
+        if (is_null($name)) {
+            throw new \InvalidArgumentException('non-nullable name cannot be null');
+        }
+        $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets prefix
+     *
+     * @return string
+     */
+    public function getPrefix()
+    {
+        return $this->container['prefix'];
+    }
+
+    /**
+     * Sets prefix
+     *
+     * @param string $prefix prefix
+     *
+     * @return self
+     */
+    public function setPrefix($prefix)
+    {
+        if (is_null($prefix)) {
+            throw new \InvalidArgumentException('non-nullable prefix cannot be null');
+        }
+        $this->container['prefix'] = $prefix;
+
+        return $this;
+    }
+
+    /**
+     * Gets scope
+     *
+     * @return string
+     */
+    public function getScope()
+    {
+        return $this->container['scope'];
+    }
+
+    /**
+     * Sets scope
+     *
+     * @param string $scope scope
+     *
+     * @return self
+     */
+    public function setScope($scope)
+    {
+        if (is_null($scope)) {
+            throw new \InvalidArgumentException('non-nullable scope cannot be null');
+        }
+        $allowedValues = $this->getScopeAllowableValues();
+        if (!in_array($scope, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'scope', must be one of '%s'",
+                    $scope,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['scope'] = $scope;
 
         return $this;
     }
@@ -347,16 +525,63 @@ class AuthToken implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setExpiresAt($expiresAt)
     {
         if (is_null($expiresAt)) {
-            array_push($this->openAPINullablesSetToNull, 'expiresAt');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('expiresAt', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable expiresAt cannot be null');
         }
         $this->container['expiresAt'] = $expiresAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets lastUsedAt
+     *
+     * @return \DateTime|null
+     */
+    public function getLastUsedAt()
+    {
+        return $this->container['lastUsedAt'];
+    }
+
+    /**
+     * Sets lastUsedAt
+     *
+     * @param \DateTime|null $lastUsedAt lastUsedAt
+     *
+     * @return self
+     */
+    public function setLastUsedAt($lastUsedAt)
+    {
+        if (is_null($lastUsedAt)) {
+            throw new \InvalidArgumentException('non-nullable lastUsedAt cannot be null');
+        }
+        $this->container['lastUsedAt'] = $lastUsedAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets createdAt
+     *
+     * @return \DateTime
+     */
+    public function getCreatedAt()
+    {
+        return $this->container['createdAt'];
+    }
+
+    /**
+     * Sets createdAt
+     *
+     * @param \DateTime $createdAt createdAt
+     *
+     * @return self
+     */
+    public function setCreatedAt($createdAt)
+    {
+        if (is_null($createdAt)) {
+            throw new \InvalidArgumentException('non-nullable createdAt cannot be null');
+        }
+        $this->container['createdAt'] = $createdAt;
 
         return $this;
     }

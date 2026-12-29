@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional]
+**id** | **string** | A ULID | [optional]
 **username** | **string** |  | [optional]
 **password** | **string** |  | [optional]
 **email** | **string** |  | [optional]
@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **profile** | **string** |  | [optional]
 **admin** | **bool** |  | [optional]
 **active** | **bool** |  | [optional]
+**kind** | **string** |  | [optional] [readonly]
 **createdAt** | **\DateTime** |  | [optional] [readonly]
 **updatedAt** | **\DateTime** |  | [optional] [readonly]
 **auths** | [**\Kleister\Model\UserAuth[]**](UserAuth.md) |  | [optional] [readonly]

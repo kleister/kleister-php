@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] [readonly]
+**id** | **string** | A ULID | [optional] [readonly]
 **name** | **string** |  | [optional]
 **minecraft** | **string** |  | [optional]
 **createdAt** | **\DateTime** |  | [optional] [readonly]

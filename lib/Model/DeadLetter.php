@@ -1,6 +1,6 @@
 <?php
 /**
- * LoginAuthRequest
+ * DeadLetter
  *
  * PHP version 8.1
  *
@@ -33,15 +33,16 @@ use \ArrayAccess;
 use \Kleister\ObjectSerializer;
 
 /**
- * LoginAuthRequest Class Doc Comment
+ * DeadLetter Class Doc Comment
  *
  * @category Class
+ * @description A job of the queue that could not be worked, without its payload
  * @package  Kleister
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class DeadLetter implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +51,7 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'LoginAuth_request';
+    protected static $openAPIModelName = 'DeadLetter';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +59,14 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'username' => 'string',
-        'password' => 'string'
+        'sequence' => 'int',
+        'queue' => 'string',
+        'error' => 'string',
+        'attempts' => 'int',
+        'failedAt' => '\DateTime',
+        'traceId' => 'string',
+        'messageId' => 'string',
+        'size' => 'int'
     ];
 
     /**
@@ -70,8 +77,14 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'username' => null,
-        'password' => 'password'
+        'sequence' => 'int64',
+        'queue' => null,
+        'error' => null,
+        'attempts' => null,
+        'failedAt' => 'date-time',
+        'traceId' => null,
+        'messageId' => null,
+        'size' => 'int64'
     ];
 
     /**
@@ -80,8 +93,14 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'username' => false,
-        'password' => false
+        'sequence' => false,
+        'queue' => false,
+        'error' => false,
+        'attempts' => false,
+        'failedAt' => false,
+        'traceId' => false,
+        'messageId' => false,
+        'size' => false
     ];
 
     /**
@@ -170,8 +189,14 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'username' => 'username',
-        'password' => 'password'
+        'sequence' => 'sequence',
+        'queue' => 'queue',
+        'error' => 'error',
+        'attempts' => 'attempts',
+        'failedAt' => 'failed_at',
+        'traceId' => 'trace_id',
+        'messageId' => 'message_id',
+        'size' => 'size'
     ];
 
     /**
@@ -180,8 +205,14 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'username' => 'setUsername',
-        'password' => 'setPassword'
+        'sequence' => 'setSequence',
+        'queue' => 'setQueue',
+        'error' => 'setError',
+        'attempts' => 'setAttempts',
+        'failedAt' => 'setFailedAt',
+        'traceId' => 'setTraceId',
+        'messageId' => 'setMessageId',
+        'size' => 'setSize'
     ];
 
     /**
@@ -190,8 +221,14 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'username' => 'getUsername',
-        'password' => 'getPassword'
+        'sequence' => 'getSequence',
+        'queue' => 'getQueue',
+        'error' => 'getError',
+        'attempts' => 'getAttempts',
+        'failedAt' => 'getFailedAt',
+        'traceId' => 'getTraceId',
+        'messageId' => 'getMessageId',
+        'size' => 'getSize'
     ];
 
     /**
@@ -251,8 +288,14 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('username', $data ?? [], null);
-        $this->setIfExists('password', $data ?? [], null);
+        $this->setIfExists('sequence', $data ?? [], null);
+        $this->setIfExists('queue', $data ?? [], null);
+        $this->setIfExists('error', $data ?? [], null);
+        $this->setIfExists('attempts', $data ?? [], null);
+        $this->setIfExists('failedAt', $data ?? [], null);
+        $this->setIfExists('traceId', $data ?? [], null);
+        $this->setIfExists('messageId', $data ?? [], null);
+        $this->setIfExists('size', $data ?? [], null);
     }
 
     /**
@@ -282,11 +325,23 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['username'] === null) {
-            $invalidProperties[] = "'username' can't be null";
+        if ($this->container['sequence'] === null) {
+            $invalidProperties[] = "'sequence' can't be null";
         }
-        if ($this->container['password'] === null) {
-            $invalidProperties[] = "'password' can't be null";
+        if ($this->container['queue'] === null) {
+            $invalidProperties[] = "'queue' can't be null";
+        }
+        if ($this->container['error'] === null) {
+            $invalidProperties[] = "'error' can't be null";
+        }
+        if ($this->container['attempts'] === null) {
+            $invalidProperties[] = "'attempts' can't be null";
+        }
+        if ($this->container['failedAt'] === null) {
+            $invalidProperties[] = "'failedAt' can't be null";
+        }
+        if ($this->container['size'] === null) {
+            $invalidProperties[] = "'size' can't be null";
         }
         return $invalidProperties;
     }
@@ -304,55 +359,217 @@ class LoginAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets username
+     * Gets sequence
      *
-     * @return string
+     * @return int
      */
-    public function getUsername()
+    public function getSequence()
     {
-        return $this->container['username'];
+        return $this->container['sequence'];
     }
 
     /**
-     * Sets username
+     * Sets sequence
      *
-     * @param string $username username
+     * @param int $sequence sequence
      *
      * @return self
      */
-    public function setUsername($username)
+    public function setSequence($sequence)
     {
-        if (is_null($username)) {
-            throw new \InvalidArgumentException('non-nullable username cannot be null');
+        if (is_null($sequence)) {
+            throw new \InvalidArgumentException('non-nullable sequence cannot be null');
         }
-        $this->container['username'] = $username;
+        $this->container['sequence'] = $sequence;
 
         return $this;
     }
 
     /**
-     * Gets password
+     * Gets queue
      *
      * @return string
      */
-    public function getPassword()
+    public function getQueue()
     {
-        return $this->container['password'];
+        return $this->container['queue'];
     }
 
     /**
-     * Sets password
+     * Sets queue
      *
-     * @param string $password password
+     * @param string $queue queue
      *
      * @return self
      */
-    public function setPassword($password)
+    public function setQueue($queue)
     {
-        if (is_null($password)) {
-            throw new \InvalidArgumentException('non-nullable password cannot be null');
+        if (is_null($queue)) {
+            throw new \InvalidArgumentException('non-nullable queue cannot be null');
         }
-        $this->container['password'] = $password;
+        $this->container['queue'] = $queue;
+
+        return $this;
+    }
+
+    /**
+     * Gets error
+     *
+     * @return string
+     */
+    public function getError()
+    {
+        return $this->container['error'];
+    }
+
+    /**
+     * Sets error
+     *
+     * @param string $error error
+     *
+     * @return self
+     */
+    public function setError($error)
+    {
+        if (is_null($error)) {
+            throw new \InvalidArgumentException('non-nullable error cannot be null');
+        }
+        $this->container['error'] = $error;
+
+        return $this;
+    }
+
+    /**
+     * Gets attempts
+     *
+     * @return int
+     */
+    public function getAttempts()
+    {
+        return $this->container['attempts'];
+    }
+
+    /**
+     * Sets attempts
+     *
+     * @param int $attempts attempts
+     *
+     * @return self
+     */
+    public function setAttempts($attempts)
+    {
+        if (is_null($attempts)) {
+            throw new \InvalidArgumentException('non-nullable attempts cannot be null');
+        }
+        $this->container['attempts'] = $attempts;
+
+        return $this;
+    }
+
+    /**
+     * Gets failedAt
+     *
+     * @return \DateTime
+     */
+    public function getFailedAt()
+    {
+        return $this->container['failedAt'];
+    }
+
+    /**
+     * Sets failedAt
+     *
+     * @param \DateTime $failedAt failedAt
+     *
+     * @return self
+     */
+    public function setFailedAt($failedAt)
+    {
+        if (is_null($failedAt)) {
+            throw new \InvalidArgumentException('non-nullable failedAt cannot be null');
+        }
+        $this->container['failedAt'] = $failedAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets traceId
+     *
+     * @return string|null
+     */
+    public function getTraceId()
+    {
+        return $this->container['traceId'];
+    }
+
+    /**
+     * Sets traceId
+     *
+     * @param string|null $traceId traceId
+     *
+     * @return self
+     */
+    public function setTraceId($traceId)
+    {
+        if (is_null($traceId)) {
+            throw new \InvalidArgumentException('non-nullable traceId cannot be null');
+        }
+        $this->container['traceId'] = $traceId;
+
+        return $this;
+    }
+
+    /**
+     * Gets messageId
+     *
+     * @return string|null
+     */
+    public function getMessageId()
+    {
+        return $this->container['messageId'];
+    }
+
+    /**
+     * Sets messageId
+     *
+     * @param string|null $messageId messageId
+     *
+     * @return self
+     */
+    public function setMessageId($messageId)
+    {
+        if (is_null($messageId)) {
+            throw new \InvalidArgumentException('non-nullable messageId cannot be null');
+        }
+        $this->container['messageId'] = $messageId;
+
+        return $this;
+    }
+
+    /**
+     * Gets size
+     *
+     * @return int
+     */
+    public function getSize()
+    {
+        return $this->container['size'];
+    }
+
+    /**
+     * Sets size
+     *
+     * @param int $size size
+     *
+     * @return self
+     */
+    public function setSize($size)
+    {
+        if (is_null($size)) {
+            throw new \InvalidArgumentException('non-nullable size cannot be null');
+        }
+        $this->container['size'] = $size;
 
         return $this;
     }
