@@ -1,6 +1,6 @@
 <?php
 /**
- * ListProviders200Response
+ * ServiceAccount
  *
  * PHP version 8.1
  *
@@ -33,15 +33,16 @@ use \ArrayAccess;
 use \Kleister\ObjectSerializer;
 
 /**
- * ListProviders200Response Class Doc Comment
+ * ServiceAccount Class Doc Comment
  *
  * @category Class
+ * @description A non-interactive user for automation
  * @package  Kleister
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSerializable
+class ServiceAccount implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +51,7 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       *
       * @var string
       */
-    protected static $openAPIModelName = 'ListProviders_200_response';
+    protected static $openAPIModelName = 'ServiceAccount';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,8 +59,12 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       * @var string[]
       */
     protected static $openAPITypes = [
-        'total' => 'int',
-        'providers' => '\Kleister\Model\Provider[]'
+        'id' => 'string',
+        'username' => 'string',
+        'fullname' => 'string',
+        'active' => 'bool',
+        'createdAt' => '\DateTime',
+        'updatedAt' => '\DateTime'
     ];
 
     /**
@@ -70,8 +75,12 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'total' => 'int64',
-        'providers' => null
+        'id' => null,
+        'username' => null,
+        'fullname' => null,
+        'active' => null,
+        'createdAt' => 'date-time',
+        'updatedAt' => 'date-time'
     ];
 
     /**
@@ -80,8 +89,12 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'total' => false,
-        'providers' => false
+        'id' => false,
+        'username' => false,
+        'fullname' => false,
+        'active' => false,
+        'createdAt' => false,
+        'updatedAt' => false
     ];
 
     /**
@@ -170,8 +183,12 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $attributeMap = [
-        'total' => 'total',
-        'providers' => 'providers'
+        'id' => 'id',
+        'username' => 'username',
+        'fullname' => 'fullname',
+        'active' => 'active',
+        'createdAt' => 'created_at',
+        'updatedAt' => 'updated_at'
     ];
 
     /**
@@ -180,8 +197,12 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $setters = [
-        'total' => 'setTotal',
-        'providers' => 'setProviders'
+        'id' => 'setId',
+        'username' => 'setUsername',
+        'fullname' => 'setFullname',
+        'active' => 'setActive',
+        'createdAt' => 'setCreatedAt',
+        'updatedAt' => 'setUpdatedAt'
     ];
 
     /**
@@ -190,8 +211,12 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
      * @var string[]
      */
     protected static $getters = [
-        'total' => 'getTotal',
-        'providers' => 'getProviders'
+        'id' => 'getId',
+        'username' => 'getUsername',
+        'fullname' => 'getFullname',
+        'active' => 'getActive',
+        'createdAt' => 'getCreatedAt',
+        'updatedAt' => 'getUpdatedAt'
     ];
 
     /**
@@ -251,8 +276,12 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('total', $data ?? [], null);
-        $this->setIfExists('providers', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('username', $data ?? [], null);
+        $this->setIfExists('fullname', $data ?? [], null);
+        $this->setIfExists('active', $data ?? [], null);
+        $this->setIfExists('createdAt', $data ?? [], null);
+        $this->setIfExists('updatedAt', $data ?? [], null);
     }
 
     /**
@@ -282,11 +311,22 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
     {
         $invalidProperties = [];
 
-        if ($this->container['total'] === null) {
-            $invalidProperties[] = "'total' can't be null";
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
         }
-        if ($this->container['providers'] === null) {
-            $invalidProperties[] = "'providers' can't be null";
+        if ((mb_strlen($this->container['id']) > 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be smaller than or equal to 26.";
+        }
+
+        if ((mb_strlen($this->container['id']) < 26)) {
+            $invalidProperties[] = "invalid value for 'id', the character length must be bigger than or equal to 26.";
+        }
+
+        if ($this->container['username'] === null) {
+            $invalidProperties[] = "'username' can't be null";
+        }
+        if ($this->container['active'] === null) {
+            $invalidProperties[] = "'active' can't be null";
         }
         return $invalidProperties;
     }
@@ -304,55 +344,170 @@ class ListProviders200Response implements ModelInterface, ArrayAccess, \JsonSeri
 
 
     /**
-     * Gets total
+     * Gets id
      *
-     * @return int
+     * @return string
      */
-    public function getTotal()
+    public function getId()
     {
-        return $this->container['total'];
+        return $this->container['id'];
     }
 
     /**
-     * Sets total
+     * Sets id
      *
-     * @param int $total total
+     * @param string $id A ULID
      *
      * @return self
      */
-    public function setTotal($total)
+    public function setId($id)
     {
-        if (is_null($total)) {
-            throw new \InvalidArgumentException('non-nullable total cannot be null');
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['total'] = $total;
+        if ((mb_strlen($id) > 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling ServiceAccount., must be smaller than or equal to 26.');
+        }
+        if ((mb_strlen($id) < 26)) {
+            throw new \InvalidArgumentException('invalid length for $id when calling ServiceAccount., must be bigger than or equal to 26.');
+        }
+
+        $this->container['id'] = $id;
 
         return $this;
     }
 
     /**
-     * Gets providers
+     * Gets username
      *
-     * @return \Kleister\Model\Provider[]
+     * @return string
      */
-    public function getProviders()
+    public function getUsername()
     {
-        return $this->container['providers'];
+        return $this->container['username'];
     }
 
     /**
-     * Sets providers
+     * Sets username
      *
-     * @param \Kleister\Model\Provider[] $providers providers
+     * @param string $username username
      *
      * @return self
      */
-    public function setProviders($providers)
+    public function setUsername($username)
     {
-        if (is_null($providers)) {
-            throw new \InvalidArgumentException('non-nullable providers cannot be null');
+        if (is_null($username)) {
+            throw new \InvalidArgumentException('non-nullable username cannot be null');
         }
-        $this->container['providers'] = $providers;
+        $this->container['username'] = $username;
+
+        return $this;
+    }
+
+    /**
+     * Gets fullname
+     *
+     * @return string|null
+     */
+    public function getFullname()
+    {
+        return $this->container['fullname'];
+    }
+
+    /**
+     * Sets fullname
+     *
+     * @param string|null $fullname fullname
+     *
+     * @return self
+     */
+    public function setFullname($fullname)
+    {
+        if (is_null($fullname)) {
+            throw new \InvalidArgumentException('non-nullable fullname cannot be null');
+        }
+        $this->container['fullname'] = $fullname;
+
+        return $this;
+    }
+
+    /**
+     * Gets active
+     *
+     * @return bool
+     */
+    public function getActive()
+    {
+        return $this->container['active'];
+    }
+
+    /**
+     * Sets active
+     *
+     * @param bool $active active
+     *
+     * @return self
+     */
+    public function setActive($active)
+    {
+        if (is_null($active)) {
+            throw new \InvalidArgumentException('non-nullable active cannot be null');
+        }
+        $this->container['active'] = $active;
+
+        return $this;
+    }
+
+    /**
+     * Gets createdAt
+     *
+     * @return \DateTime|null
+     */
+    public function getCreatedAt()
+    {
+        return $this->container['createdAt'];
+    }
+
+    /**
+     * Sets createdAt
+     *
+     * @param \DateTime|null $createdAt createdAt
+     *
+     * @return self
+     */
+    public function setCreatedAt($createdAt)
+    {
+        if (is_null($createdAt)) {
+            throw new \InvalidArgumentException('non-nullable createdAt cannot be null');
+        }
+        $this->container['createdAt'] = $createdAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets updatedAt
+     *
+     * @return \DateTime|null
+     */
+    public function getUpdatedAt()
+    {
+        return $this->container['updatedAt'];
+    }
+
+    /**
+     * Sets updatedAt
+     *
+     * @param \DateTime|null $updatedAt updatedAt
+     *
+     * @return self
+     */
+    public function setUpdatedAt($updatedAt)
+    {
+        if (is_null($updatedAt)) {
+            throw new \InvalidArgumentException('non-nullable updatedAt cannot be null');
+        }
+        $this->container['updatedAt'] = $updatedAt;
 
         return $this;
     }

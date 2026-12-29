@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] [readonly]
+**id** | **string** | A ULID | [optional] [readonly]
 **avatar** | [**\Kleister\Model\PackAvatar**](PackAvatar.md) |  | [optional]
 **slug** | **string** |  | [optional]
 **name** | **string** |  | [optional]

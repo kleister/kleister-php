@@ -1,6 +1,6 @@
 <?php
 /**
- * RedirectAuthRequest
+ * ListDeadLetters200Response
  *
  * PHP version 8.1
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \Kleister\ObjectSerializer;
 
 /**
- * RedirectAuthRequest Class Doc Comment
+ * ListDeadLetters200Response Class Doc Comment
  *
  * @category Class
  * @package  Kleister
@@ -41,7 +41,7 @@ use \Kleister\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializable
+class ListDeadLetters200Response implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       *
       * @var string
       */
-    protected static $openAPIModelName = 'RedirectAuth_request';
+    protected static $openAPIModelName = 'ListDeadLetters_200_response';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,7 +58,10 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'token' => 'string'
+        'total' => 'int',
+        'limit' => 'int',
+        'offset' => 'int',
+        'deadLetters' => '\Kleister\Model\DeadLetter[]'
     ];
 
     /**
@@ -69,7 +72,10 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'token' => null
+        'total' => 'int64',
+        'limit' => 'int64',
+        'offset' => 'int64',
+        'deadLetters' => null
     ];
 
     /**
@@ -78,7 +84,10 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'token' => false
+        'total' => false,
+        'limit' => false,
+        'offset' => false,
+        'deadLetters' => false
     ];
 
     /**
@@ -167,7 +176,10 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $attributeMap = [
-        'token' => 'token'
+        'total' => 'total',
+        'limit' => 'limit',
+        'offset' => 'offset',
+        'deadLetters' => 'dead_letters'
     ];
 
     /**
@@ -176,7 +188,10 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $setters = [
-        'token' => 'setToken'
+        'total' => 'setTotal',
+        'limit' => 'setLimit',
+        'offset' => 'setOffset',
+        'deadLetters' => 'setDeadLetters'
     ];
 
     /**
@@ -185,7 +200,10 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      * @var string[]
      */
     protected static $getters = [
-        'token' => 'getToken'
+        'total' => 'getTotal',
+        'limit' => 'getLimit',
+        'offset' => 'getOffset',
+        'deadLetters' => 'getDeadLetters'
     ];
 
     /**
@@ -245,7 +263,10 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     public function __construct(?array $data = null)
     {
-        $this->setIfExists('token', $data ?? [], null);
+        $this->setIfExists('total', $data ?? [], null);
+        $this->setIfExists('limit', $data ?? [], null);
+        $this->setIfExists('offset', $data ?? [], null);
+        $this->setIfExists('deadLetters', $data ?? [], null);
     }
 
     /**
@@ -275,8 +296,17 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $invalidProperties = [];
 
-        if ($this->container['token'] === null) {
-            $invalidProperties[] = "'token' can't be null";
+        if ($this->container['total'] === null) {
+            $invalidProperties[] = "'total' can't be null";
+        }
+        if ($this->container['limit'] === null) {
+            $invalidProperties[] = "'limit' can't be null";
+        }
+        if ($this->container['offset'] === null) {
+            $invalidProperties[] = "'offset' can't be null";
+        }
+        if ($this->container['deadLetters'] === null) {
+            $invalidProperties[] = "'deadLetters' can't be null";
         }
         return $invalidProperties;
     }
@@ -294,28 +324,109 @@ class RedirectAuthRequest implements ModelInterface, ArrayAccess, \JsonSerializa
 
 
     /**
-     * Gets token
+     * Gets total
      *
-     * @return string
+     * @return int
      */
-    public function getToken()
+    public function getTotal()
     {
-        return $this->container['token'];
+        return $this->container['total'];
     }
 
     /**
-     * Sets token
+     * Sets total
      *
-     * @param string $token token
+     * @param int $total total
      *
      * @return self
      */
-    public function setToken($token)
+    public function setTotal($total)
     {
-        if (is_null($token)) {
-            throw new \InvalidArgumentException('non-nullable token cannot be null');
+        if (is_null($total)) {
+            throw new \InvalidArgumentException('non-nullable total cannot be null');
         }
-        $this->container['token'] = $token;
+        $this->container['total'] = $total;
+
+        return $this;
+    }
+
+    /**
+     * Gets limit
+     *
+     * @return int
+     */
+    public function getLimit()
+    {
+        return $this->container['limit'];
+    }
+
+    /**
+     * Sets limit
+     *
+     * @param int $limit limit
+     *
+     * @return self
+     */
+    public function setLimit($limit)
+    {
+        if (is_null($limit)) {
+            throw new \InvalidArgumentException('non-nullable limit cannot be null');
+        }
+        $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets offset
+     *
+     * @return int
+     */
+    public function getOffset()
+    {
+        return $this->container['offset'];
+    }
+
+    /**
+     * Sets offset
+     *
+     * @param int $offset offset
+     *
+     * @return self
+     */
+    public function setOffset($offset)
+    {
+        if (is_null($offset)) {
+            throw new \InvalidArgumentException('non-nullable offset cannot be null');
+        }
+        $this->container['offset'] = $offset;
+
+        return $this;
+    }
+
+    /**
+     * Gets deadLetters
+     *
+     * @return \Kleister\Model\DeadLetter[]
+     */
+    public function getDeadLetters()
+    {
+        return $this->container['deadLetters'];
+    }
+
+    /**
+     * Sets deadLetters
+     *
+     * @param \Kleister\Model\DeadLetter[] $deadLetters deadLetters
+     *
+     * @return self
+     */
+    public function setDeadLetters($deadLetters)
+    {
+        if (is_null($deadLetters)) {
+            throw new \InvalidArgumentException('non-nullable deadLetters cannot be null');
+        }
+        $this->container['deadLetters'] = $deadLetters;
 
         return $this;
     }

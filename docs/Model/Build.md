@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] [readonly]
+**id** | **string** | A ULID | [optional] [readonly]
 **pack** | [**\Kleister\Model\Pack**](Pack.md) |  | [optional]
 **minecraftId** | **string** |  | [optional]
 **minecraft** | [**\Kleister\Model\Minecraft**](Minecraft.md) |  | [optional]
